@@ -1,53 +1,53 @@
 # WhatsApp Bulk Sender
 
-Aplicación de escritorio para enviar mensajes masivos de WhatsApp Web de forma automatizada, usando Python + Selenium + Brave Browser.
+Desktop app to send bulk WhatsApp messages automatically via WhatsApp Web, built with Python + Selenium + Brave Browser.
 
-## Funcionalidades
+## Features
 
-- Interfaz gráfica simple (tkinter)
-- Carga de números desde archivos `.txt` o `.csv` (un número por línea)
-- Mensaje personalizable con soporte de múltiples líneas
-- Demora configurable entre envíos (para evitar bloqueos)
-- Formateo automático de números argentinos:
-  - Agrega el prefijo de país (`54` por defecto)
-  - Agrega el `9` para móviles (ej: `54 9 11 XXXX-XXXX`)
-  - Elimina el `0` inicial del número local
-- Límite horario configurable (zona horaria Argentina, UTC-3)
-- Notificación automática al número configurado cuando se alcanza el límite horario
-- Exportación de los números intentados a `.txt` al detenerse por hora límite
-- Log en tiempo real con indicación de éxitos y fallos
-- Barra de progreso
+- Simple GUI (tkinter)
+- Load phone numbers from `.txt` or `.csv` files (one number per line)
+- Multi-line custom message support
+- Configurable delay between sends (to avoid bans)
+- Automatic Argentine phone number formatting:
+  - Prepends country code (`54` by default)
+  - Inserts `9` for mobile numbers (e.g. `54 9 11 XXXX-XXXX`)
+  - Strips leading `0` from local numbers
+- Configurable time limit (Argentina timezone, UTC-3)
+- Auto-notification to a configured number when the time limit is reached
+- Exports attempted numbers to `.txt` when stopped by time limit
+- Real-time log with success/failure indicators
+- Progress bar
 
-## Requisitos
+## Requirements
 
 - Python 3.10+
-- [Brave Browser](https://brave.com/) instalado
-- ChromeDriver compatible (Selenium Manager lo descarga automáticamente)
+- [Brave Browser](https://brave.com/) installed
+- ChromeDriver (auto-downloaded by Selenium Manager)
 
-## Instalación
+## Installation
 
 ```bash
-git clone https://github.com/tu-usuario/whatsapp-bulk-sender.git
+git clone https://github.com/your-username/whatsapp-bulk-sender.git
 cd whatsapp-bulk-sender
 pip install -r requirements.txt
 ```
 
-## Uso
+## Usage
 
 ```bash
 python app.py
 ```
 
-1. Seleccioná la ruta del ejecutable `brave.exe` (se detecta automáticamente si está en la ubicación por defecto)
-2. Cargá un archivo `.txt` o `.csv` con los números de teléfono (uno por línea)
-3. Escribí el mensaje a enviar
-4. Configurá la demora entre mensajes y opciones de formato
-5. Hacé clic en **Iniciar envío**
-6. Escaneá el código QR en WhatsApp Web si es la primera vez
+1. Select the `brave.exe` path (auto-detected if installed in the default location)
+2. Load a `.txt` or `.csv` file with phone numbers (one per line)
+3. Write the message to send
+4. Set the delay between messages and number formatting options
+5. Click **Iniciar envío** (Start sending)
+6. Scan the QR code in WhatsApp Web if it's your first time
 
-> La app usa un perfil de Brave separado (`WAppBot`) para no interferir con tu sesión principal.
+> The app uses a separate Brave profile (`WAppBot`) so it doesn't interfere with your main browser session.
 
-## Formato del archivo de números
+## Phone Number File Format
 
 ```
 1112345678
@@ -55,26 +55,32 @@ python app.py
 +5491112345678
 ```
 
-Se aceptan números con o sin prefijo de país, con espacios, guiones o paréntesis. El primer campo de cada línea es tomado como número (soporta CSV y TXT delimitado por `;`).
+Numbers with or without country code are accepted. Spaces, dashes, and parentheses are stripped automatically. Supports CSV and semicolon-delimited TXT — only the first field per line is used.
 
-## Configuración
+## Configuration
 
-| Campo | Descripción | Default |
+| Field | Description | Default |
 |---|---|---|
-| Brave.exe | Ruta al ejecutable de Brave | Auto-detectado |
-| Prefijo país | Código de país sin `+` | `54` (Argentina) |
-| Demora entre envíos | Segundos de espera entre mensajes | `30` |
-| Quitar 0 inicial | Elimina el 0 de números locales | Activado |
-| Agregar 9 para móviles | Inserta el 9 entre país y área code | Activado |
-| Hora máx. envío AR | Formato `HH:MM`, detiene el envío a esa hora | Vacío (sin límite) |
+| Brave.exe | Path to the Brave executable | Auto-detected |
+| Country prefix | Country code without `+` | `54` (Argentina) |
+| Delay between sends | Seconds to wait between messages | `30` |
+| Strip leading zero | Removes leading `0` from local numbers | Enabled |
+| Add 9 for mobiles | Inserts `9` between country code and area code | Enabled |
+| Max send time AR | Format `HH:MM` — stops sending after this hour | Empty (no limit) |
 
-## Dependencias
+## Dependencies
 
 ```
 selenium>=4.15.0
 ```
 
-## Notas
+## Notes
 
-- WhatsApp puede limitar o bloquear números que envíen mensajes masivos. Usá demoras razonables (30+ segundos).
-- Esta herramienta es para uso personal/legítimo. Respetá los [Términos de Servicio de WhatsApp](https://www.whatsapp.com/legal/terms-of-service).
+- WhatsApp may limit or ban numbers that send bulk messages. Use reasonable delays (30+ seconds recommended).
+- This tool is intended for personal/legitimate use. Please respect [WhatsApp's Terms of Service](https://www.whatsapp.com/legal/terms-of-service).
+
+---
+
+## Español
+
+> Para la versión en español de este README, ver [README.es.md](README.es.md).
